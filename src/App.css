@@ -1,0 +1,217 @@
+@font-face {
+  font-family: 'MyFont';
+  src: url('/assets/fonts/static/Inconsolata-Bold.ttf') format('truetype');
+  font-weight:700;
+}
+
+@font-face {
+  font-family: 'MyFont';
+  src: url('/assets/fonts/static/Inconsolata-ExtraBold.ttf') format('truetype');
+  font-weight:800;
+}
+
+@font-face {
+  font-family: 'MyFont';
+  src: url('/assets/fonts/static/Inconsolata-Medium.ttf') format('truetype');
+  font-weight:500;
+}
+
+@font-face {
+  font-family: 'MyFont';
+  src: url('/assets/fonts/static/Inconsolata-Regular.ttf') format('truetype');
+  font-weight:400;
+}
+
+* {
+  box-sizing:border-box;
+  color: white; 
+}
+
+
+.container {
+  display:flex;
+  width: 100vw;
+  height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/assets/images/background-desktop.png'), url('/assets/images/pattern-circle.svg');
+  background-size: cover;        
+  background-position: center;   
+  background-repeat: no-repeat;
+}
+
+.Header {
+  margin-bottom: 20px;
+}
+
+
+.logo {
+  display:flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  margin-top: 0px;
+}
+
+.img-logo {
+  width: 15px;
+  margin-right: 5px;
+}
+
+.logo-text {
+  font-family: 'MyFont' Inconsolata-Bold;
+  font-weight: 700;
+} 
+
+.header-text {
+  display:flex;
+  flex-direction:column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.header-paragraph {
+  margin: 0px;
+  line-height: 1.3;
+  font-family: 'MyFont', Inconsolata-ExtraBold;
+  font-weight: 800;
+}
+
+.header-paragraph.second {
+  line-height: 1.8;
+  font-family: 'MyFont', Inconsolata-Regular;
+  font-weight: 400;
+}
+
+.image-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10%;
+  margin-left: 10%;
+}
+
+.upload {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 5px;
+  gap: 5px;
+}
+
+.file-upload {
+  border: 1px dashed white;
+  border-radius: 10px;
+  background-color: rgb(177, 175, 175);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.avatar-text {
+  font-family: 'MyFont', Inconsolata-Medium;
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.info {
+  font-family: 'MyFont', Inconsolata-Regular;
+  font-weight: 400;
+}
+
+.input-form {
+  display: flex;
+  flex-direction: column;
+  width: 36% 
+}
+
+input, button {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  border-color: white;
+  font-family: 'MyFont', Inconsolata-Medium;
+  font-weight: 500;
+  font-size: 20px;
+  color: black;
+  background-color: gray;
+}
+
+button {
+  background-color: hsl(7, 71%, 60%);
+}
+
+.avatar-image {
+    display:flex;
+    flex-direction: column;
+    align-items:center ;
+    justify-content: center;
+  }
+
+@media screen and (max-width: 375px) {
+  .container {
+    padding: 15px;
+  }
+  
+  .header-paragraph {
+    font-size: 30px;
+  }
+  
+  .header-paragraph.second {
+    font-size: 14px;
+  }
+  
+  .image-form {
+    max-width: 100%;
+  }
+  
+  .file-upload {
+    padding: 15px;
+    min-height: 100px;
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .avatar-text {
+    font-size: 16px;
+  }
+  
+
+  .info {
+    font-size: 12px;
+  }
+  
+  input, button {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  
+  button {
+    font-size: 16px;
+    padding: 14px;
+  }
+}
+
+div.file-upload:hover {
+  cursor: pointer;
+}
+
+input, button:hover {
+  cursor: pointer;
+}
+
+.avatar-preview {
+  max-width: 100px;
+  max-height: 100px;
+  margin-top: 10px;
+  border-radius: 50%;
+}
+
+.attendee-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}

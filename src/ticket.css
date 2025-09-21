@@ -1,0 +1,36 @@
+/* ticket.css */
+.ticket-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.logo img {
+  width: 100px;
+}
+
+.text {
+  margin: 20px 0;
+  font-size: 16px;
+}
+
+.badge-details {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.badge-title,
+.attendee-info {
+  flex: 1;
+  padding: 10px;
+}
+
+.ticket-id {
+  font-weight: bold;
+  color: #333;
+}
