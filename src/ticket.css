@@ -1,36 +1,548 @@
 /* ticket.css */
 .ticket-container {
   max-width: 600px;
+  width: 90%;
   margin: 20px auto;
-  padding: 20px;
-  border: 2px solid #ccc;
-  border-radius: 8px;
-  background-color: #f9f9f9;
+  padding: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  background-image: url('/assets/images/background-desktop.png'), url('/assets/images/pattern-circle.svg');
+  background-size: cover, 200px 200px;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
   text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+
+.ticket-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 0;
+  border-radius: 16px;
+}
+
+.ticket-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  margin-bottom: 25px;
 }
 
 .logo img {
-  width: 100px;
+  width: 80px;
+  height: auto;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .text {
-  margin: 20px 0;
+  margin: 25px 0;
   font-size: 16px;
+  line-height: 1.6;
+  color: white;
+}
+
+.text p {
+  margin: 12px 0;
+  font-family: 'MyFont', Inconsolata-Regular;
+  font-weight: 400;
+  color: white;
+}
+
+.text p:first-child {
+  font-family: 'MyFont', Inconsolata-Bold;
+  font-weight: 700;
+  font-size: 18px;
+  color: hsl(7, 71%, 70%);
 }
 
 .badge-details {
   display: flex;
   justify-content: space-between;
-  margin: 20px 0;
+  align-items: stretch;
+  margin: 30px 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+
+.badge-details::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 3px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  z-index: 2;
+  backdrop-filter: blur(5px);
+}
+
+.badge-details::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  z-index: 3;
 }
 
 .badge-title,
 .attendee-info {
   flex: 1;
-  padding: 10px;
+  padding: 30px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+}
+
+.badge-title {
+  background: linear-gradient(135deg, hsl(7, 71%, 60%) 0%, hsl(7, 71%, 45%) 100%);
+  color: white;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 100%, 0 100%);
+  margin-right: 20px;
+}
+
+.badge-title::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -20px;
+  width: 0;
+  height: 0;
+  border-left: 20px solid hsl(7, 71%, 52%);
+  border-top: 50% solid transparent;
+  border-bottom: 50% solid transparent;
+}
+
+.attendee-info {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  padding-left: 45px;
+  border-left: 3px solid hsl(7, 71%, 60%);
+  backdrop-filter: blur(10px);
+}
+
+.badge-title img {
+  width: 48px;
+  height: 48px;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  margin-bottom: 8px;
+}
+
+.badge-title p {
+  margin: 6px 0;
+  font-family: 'MyFont', Inconsolata-Bold;
+  font-weight: 700;
+  font-size: 18px;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+.badge-title p:last-child {
+  font-family: 'MyFont', Inconsolata-Regular;
+  font-weight: 400;
+  font-size: 14px;
+  opacity: 0.95;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  color: white;
+}
+
+.attendee-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  border: 4px solid hsl(7, 71%, 60%);
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(229, 103, 81, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.attendee-avatar:hover {
+  transform: scale(1.05);
+}
+
+.attendee-info p {
+  margin: 6px 0;
+  font-family: 'MyFont', Inconsolata-Medium;
+  font-weight: 500;
+  font-size: 15px;
+  text-align: center;
+  color: white;
+}
+
+.attendee-info p:first-of-type {
+  font-family: 'MyFont', Inconsolata-Bold;
+  font-weight: 700;
+  font-size: 18px;
+  color: hsl(7, 71%, 70%);
+  text-transform: capitalize;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.attendee-info p:last-child {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'MyFont', Inconsolata-Regular;
+  background: rgba(229, 103, 81, 0.3);
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  backdrop-filter: blur(5px);
 }
 
 .ticket-id {
+  margin-top: 25px;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  border-left: 4px solid hsl(7, 71%, 60%);
+  backdrop-filter: blur(10px);
+}
+
+.ticket-id p {
   font-weight: bold;
-  color: #333;
+  color: white;
+  font-family: 'MyFont', Inconsolata-Bold;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .ticket-container {
+    max-width: 100%;
+    width: 95%;
+    margin: 15px auto;
+    padding: 25px 20px;
+  }
+  
+  .logo img {
+    width: 70px;
+  }
+  
+  .text {
+    margin: 20px 0;
+    font-size: 15px;
+  }
+  
+  .text p:first-child {
+    font-size: 17px;
+  }
+  
+  .badge-details {
+    flex-direction: column;
+    margin: 25px 0;
+    border-radius: 16px;
+  }
+  
+  .badge-details::before,
+  .badge-details::after {
+    display: none;
+  }
+  
+  .badge-title,
+  .attendee-info {
+    padding: 25px 20px;
+    border-radius: 0;
+    margin-right: 0;
+    padding-left: 25px;
+  }
+  
+  .badge-title {
+    clip-path: none;
+    border-radius: 16px 16px 0 0;
+    margin-bottom: -1px;
+  }
+  
+  .badge-title::before {
+    display: none;
+  }
+  
+  .attendee-info {
+    border-radius: 0 0 16px 16px;
+    border-left: none;
+    border-top: 2px solid hsl(7, 71%, 60%);
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+  }
+  
+  .badge-title img {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .badge-title p {
+    font-size: 16px;
+  }
+  
+  .badge-title p:last-child {
+    font-size: 13px;
+  }
+  
+  .attendee-avatar {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .attendee-info p {
+    font-size: 14px;
+  }
+  
+  .attendee-info p:first-of-type {
+    font-size: 16px;
+  }
+  
+  .ticket-id {
+    margin-top: 20px;
+    padding: 12px 15px;
+  }
+  
+  .ticket-id p {
+    font-size: 13px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ticket-container {
+    width: 98%;
+    margin: 10px auto;
+    padding: 20px 15px;
+    border-radius: 12px;
+  }
+  
+  .logo {
+    margin-bottom: 20px;
+  }
+  
+  .logo img {
+    width: 60px;
+  }
+  
+  .text {
+    margin: 15px 0;
+    font-size: 14px;
+  }
+  
+  .text p:first-child {
+    font-size: 16px;
+  }
+  
+  .badge-details {
+    margin: 20px 0;
+    border-radius: 12px;
+  }
+  
+  .badge-title,
+  .attendee-info {
+    padding: 20px 15px;
+  }
+  
+  .badge-title {
+    border-radius: 12px 12px 0 0;
+  }
+  
+  .attendee-info {
+    border-radius: 0 0 12px 12px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+  }
+  
+  .badge-title img {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .badge-title p {
+    font-size: 15px;
+  }
+  
+  .badge-title p:last-child {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+  
+  .attendee-avatar {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .attendee-info p {
+    font-size: 13px;
+  }
+  
+  .attendee-info p:first-of-type {
+    font-size: 15px;
+  }
+  
+  .attendee-info p:last-child {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+  
+  .ticket-id {
+    margin-top: 18px;
+    padding: 10px 12px;
+  }
+  
+  .ticket-id p {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  .ticket-container {
+    padding: 18px 12px;
+  }
+  
+  .logo img {
+    width: 55px;
+  }
+  
+  .text {
+    font-size: 13px;
+  }
+  
+  .text p:first-child {
+    font-size: 15px;
+  }
+  
+  .badge-title,
+  .attendee-info {
+    padding: 18px 12px;
+  }
+  
+  .badge-title img {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .badge-title p {
+    font-size: 14px;
+  }
+  
+  .badge-title p:last-child {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+  
+  .attendee-avatar {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .attendee-info p {
+    font-size: 12px;
+  }
+  
+  .attendee-info p:first-of-type {
+    font-size: 14px;
+  }
+  
+  .attendee-info p:last-child {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+  
+  .ticket-id p {
+    font-size: 11px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .ticket-container {
+    box-shadow: none;
+    border: 2px solid #000;
+    background: white;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+  
+  .ticket-container::before {
+    display: none;
+  }
+  
+  .badge-title {
+    background: #333 !important;
+    color: white !important;
+  }
+  
+  .attendee-info {
+    background: #f5f5f5 !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .ticket-container {
+    border: 3px solid #000;
+    background: white;
+  }
+  
+  .badge-title {
+    background: #000 !important;
+    color: white !important;
+  }
+  
+  .attendee-info {
+    background: white !important;
+    border: 2px solid #000;
+  }
+  
+  .ticket-id {
+    background: #f0f0f0;
+    border-left: 5px solid #000;
+  }
+}
+
+/* Animation for ticket appearance */
+@keyframes ticketSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ticket-container {
+  animation: ticketSlideIn 0.6s ease-out;
+}
+
+/* Focus styles for accessibility */
+.ticket-container:focus-within {
+  outline: 2px solid hsl(7, 71%, 60%);
+  outline-offset: 4px;
 }

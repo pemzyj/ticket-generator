@@ -1,37 +1,40 @@
 @font-face {
   font-family: 'MyFont';
   src: url('/assets/fonts/static/Inconsolata-Bold.ttf') format('truetype');
-  font-weight:700;
+  font-weight: 700;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'MyFont';
   src: url('/assets/fonts/static/Inconsolata-ExtraBold.ttf') format('truetype');
-  font-weight:800;
+  font-weight: 800;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'MyFont';
   src: url('/assets/fonts/static/Inconsolata-Medium.ttf') format('truetype');
-  font-weight:500;
+  font-weight: 500;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'MyFont';
   src: url('/assets/fonts/static/Inconsolata-Regular.ttf') format('truetype');
-  font-weight:400;
+  font-weight: 400;
+  font-display: swap;
 }
 
 * {
-  box-sizing:border-box;
+  box-sizing: border-box;
   color: white; 
 }
 
-
 .container {
-  display:flex;
+  display: flex;
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -39,16 +42,20 @@
   background-size: cover;        
   background-position: center;   
   background-repeat: no-repeat;
+  padding: 20px;
 }
 
 .Header {
   margin-bottom: 20px;
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
 }
 
-
 .logo {
-  display:flex;
+  display: flex;
   justify-content: center;
+  align-items: center;
   margin-bottom: 10px;
   margin-top: 0px;
 }
@@ -56,16 +63,17 @@
 .img-logo {
   width: 15px;
   margin-right: 5px;
+  filter: brightness(0) invert(1);
 }
 
 .logo-text {
-  font-family: 'MyFont' Inconsolata-Bold;
+  font-family: 'MyFont', Inconsolata-Bold;
   font-weight: 700;
 } 
 
 .header-text {
-  display:flex;
-  flex-direction:column;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   margin-top: 20px;
@@ -76,12 +84,17 @@
   line-height: 1.3;
   font-family: 'MyFont', Inconsolata-ExtraBold;
   font-weight: 800;
+  font-size: clamp(24px, 4vw, 36px);
+  text-align: center;
 }
 
 .header-paragraph.second {
   line-height: 1.8;
   font-family: 'MyFont', Inconsolata-Regular;
   font-weight: 400;
+  font-size: clamp(14px, 2.5vw, 18px);
+  margin-top: 10px;
+  opacity: 0.9;
 }
 
 .image-form {
@@ -89,124 +102,158 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-right: 10%;
-  margin-left: 10%;
+  margin: 0 5%;
+  max-width: 600px;
+  width: 100%;
 }
 
 .upload {
   display: flex;
   flex-direction: column;
-  margin-bottom: 5px;
-  gap: 5px;
+  margin-bottom: 20px;
+  gap: 10px;
+  width: 100%;
 }
 
 .file-upload {
-  border: 1px dashed white;
-  border-radius: 10px;
-  background-color: rgb(177, 175, 175);
+  border: 2px dashed white;
+  border-radius: 12px;
+  background-color: rgba(177, 175, 175, 0.3);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: 10px;
+  padding: 30px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 120px;
+}
+
+.file-upload:hover {
+  background-color: rgba(177, 175, 175, 0.5);
+  border-color: hsl(7, 71%, 60%);
+  transform: translateY(-2px);
 }
 
 .avatar-text {
   font-family: 'MyFont', Inconsolata-Medium;
   font-weight: 500;
-  font-size: 20px;
+  font-size: clamp(16px, 3vw, 20px);
+  margin-bottom: 5px;
+}
+
+.avatar-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.avatar-image img {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.avatar-image p {
+  font-family: 'MyFont', Inconsolata-Regular;
+  font-weight: 400;
+  font-size: clamp(12px, 2vw, 14px);
+  margin: 0;
+  opacity: 0.9;
 }
 
 .info {
   font-family: 'MyFont', Inconsolata-Regular;
   font-weight: 400;
+  font-size: clamp(10px, 1.8vw, 12px);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.8;
 }
 
 .input-form {
   display: flex;
   flex-direction: column;
-  width: 36% 
+  width: 100%;
+  max-width: 400px;
+}
+
+.input-form label {
+  font-family: 'MyFont', Inconsolata-Medium;
+  font-weight: 500;
+  font-size: clamp(12px, 2vw, 14px);
+  margin-bottom: 5px;
+  margin-top: 10px;
+  color: white;
 }
 
 input, button {
   width: 100%;
-  border-radius: 6px;
-  margin-bottom: 10px;
-  border-color: white;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border: 2px solid transparent;
   font-family: 'MyFont', Inconsolata-Medium;
   font-weight: 500;
-  font-size: 20px;
+  font-size: clamp(14px, 2.5vw, 16px);
   color: black;
-  background-color: gray;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: hsl(7, 71%, 60%);
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(229, 103, 81, 0.2);
+}
+
+input::placeholder {
+  color: #666;
+  opacity: 0.7;
 }
 
 button {
   background-color: hsl(7, 71%, 60%);
-}
-
-.avatar-image {
-    display:flex;
-    flex-direction: column;
-    align-items:center ;
-    justify-content: center;
-  }
-
-@media screen and (max-width: 375px) {
-  .container {
-    padding: 15px;
-  }
-  
-  .header-paragraph {
-    font-size: 30px;
-  }
-  
-  .header-paragraph.second {
-    font-size: 14px;
-  }
-  
-  .image-form {
-    max-width: 100%;
-  }
-  
-  .file-upload {
-    padding: 15px;
-    min-height: 100px;
-    transition: box-shadow 0.3s ease;
-  }
-  
-  .avatar-text {
-    font-size: 16px;
-  }
-  
-
-  .info {
-    font-size: 12px;
-  }
-  
-  input, button {
-    font-size: 14px;
-    padding: 10px 12px;
-  }
-  
-  button {
-    font-size: 16px;
-    padding: 14px;
-  }
-}
-
-div.file-upload:hover {
+  color: white;
+  border: 2px solid hsl(7, 71%, 60%);
   cursor: pointer;
+  font-weight: 600;
+  padding: 14px 20px;
+  margin-top: 10px;
+  transition: all 0.3s ease;
 }
 
-input, button:hover {
-  cursor: pointer;
+button:hover:not(:disabled) {
+  background-color: hsl(7, 71%, 50%);
+  border-color: hsl(7, 71%, 50%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(229, 103, 81, 0.3);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .avatar-preview {
   max-width: 100px;
   max-height: 100px;
-  margin-top: 10px;
+  margin-top: 15px;
   border-radius: 50%;
+  border: 3px solid hsl(7, 71%, 60%);
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .attendee-avatar {
@@ -214,4 +261,239 @@ input, button:hover {
   height: 50px;
   border-radius: 50%;
   margin-bottom: 10px;
+  object-fit: cover;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 15px;
+    justify-content: flex-start;
+    padding-top: 30px;
+  }
+  
+  .Header {
+    margin-bottom: 25px;
+  }
+  
+  .header-text {
+    margin-top: 15px;
+  }
+  
+  .image-form {
+    margin: 0 2.5%;
+  }
+  
+  .upload {
+    margin-bottom: 25px;
+    gap: 12px;
+  }
+  
+  .file-upload {
+    padding: 25px 15px;
+    min-height: 100px;
+  }
+  
+  .input-form {
+    max-width: none;
+  }
+  
+  .avatar-preview {
+    max-width: 80px;
+    max-height: 80px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .container {
+    padding: 10px;
+    padding-top: 20px;
+  }
+  
+  .Header {
+    margin-bottom: 20px;
+  }
+  
+  .img-logo {
+    width: 12px;
+  }
+  
+  .header-text {
+    margin-top: 12px;
+  }
+  
+  .image-form {
+    margin: 0 1%;
+  }
+  
+  .upload {
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+  
+  .file-upload {
+    padding: 20px 12px;
+    min-height: 90px;
+  }
+  
+  .avatar-image img {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 8px;
+  }
+  
+  input, button {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  
+  button {
+    padding: 12px 16px;
+    margin-top: 8px;
+  }
+  
+  .avatar-preview {
+    max-width: 70px;
+    max-height: 70px;
+    margin-top: 12px;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  .container {
+    padding: 8px;
+    padding-top: 15px;
+  }
+  
+  .Header {
+    margin-bottom: 15px;
+  }
+  
+  .upload {
+    margin-bottom: 18px;
+  }
+  
+  .file-upload {
+    padding: 18px 10px;
+    min-height: 80px;
+  }
+  
+  input, button {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  
+  button {
+    padding: 12px;
+    margin-top: 5px;
+  }
+  
+  .avatar-preview {
+    max-width: 60px;
+    max-height: 60px;
+    margin-top: 10px;
+  }
+}
+
+/* Hover effects for interactive elements */
+div.file-upload:hover {
+  cursor: pointer;
+}
+
+input:hover, button:hover {
+  cursor: pointer;
+}
+
+/* Focus styles for better accessibility */
+input:focus, button:focus {
+  outline: 2px solid hsl(7, 71%, 60%);
+  outline-offset: 2px;
+}
+
+/* Loading animation for form submission */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+button:disabled {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* File input styling */
+input[type="file"] {
+  display: none;
+}
+
+/* Info icon styling */
+.info img {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition: all 0.2s ease;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .container {
+    background-image: none;
+    background-color: #000;
+  }
+  
+  .file-upload {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  input, button {
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .file-upload:hover {
+    transform: none;
+  }
+  
+  button:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .container {
+    background-image: none;
+    background-color: white;
+    color: black;
+  }
+  
+  * {
+    color: black !important;
+  }
+  
+  .file-upload {
+    border-color: black;
+    background-color: #f5f5f5;
+  }
+  
+  button {
+    background-color: #333 !important;
+    color: white !important;
+  }
 }
